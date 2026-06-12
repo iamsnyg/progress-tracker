@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: progress-tracker
+  namespace: progress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: progress-tracker
+  template:
+    metadata:
+      labels:
+        app: progress-tracker
+    spec:
+      containers:
+      - name: progress-tracker
+        image: iamsnyg/progress-tracker:latest
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - secretRef:
+            name: app-secret
